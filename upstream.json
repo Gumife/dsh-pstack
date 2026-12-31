@@ -1,0 +1,12 @@
+{
+  "upstreamRepo": "cursor/plugins",
+  "upstreamPath": "pstack/skills",
+  "upstreamVersion": "0.15.51",
+  "skillsTreeSha": "80b15c60170e0dd62a2738870d5502ec9551ac70",
+  "adaptedFrom": "Minus77/dsh-pstack@v0.4.0",
+  "lastSynced": "2026-12-31",
+  "localSkillCount": 60,
+  "renameMap": {
+    "pstack-reframe": "reframe"
+  }
+}

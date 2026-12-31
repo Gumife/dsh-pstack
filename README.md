@@ -32,3 +32,19 @@ pstack 的 DeepSeek Harness（DSH）独立插件版：60 个技能、22 个 play
 `node verify.mjs` 检查 60 个技能目录、16 热 / 44 冷、frontmatter、相对引用与旧专名残留。
 
 卸载：在 DSH 插件列表里移除/停用 `dsh-pstack`；由于使用隔离 skill provider，不会在 `~/.dsh/skills` 留下文件。
+
+## 跟进上游
+
+本仓库是静态快照，没有自动更新机制；基线记在 `upstream.json`（上游 `pstack/skills` 目录树 SHA、版本号、DSH 化底稿 tag）。
+
+```sh
+node check-upstream.mjs
+```
+
+只读检查：联网比对上游 `cursor/plugins/pstack` 与 `Minus77/dsh-pstack` 的当前状态。退出码 `0` = 与基线一致，`1` = 上游有变化，`2` = 网络或 API 错误。脚本**不会修改任何文件**。
+
+上游变化后不要直接覆盖 `skills/`：新版本可能引入 Cursor 工具名或 agent preset 引用。按以下步骤人工确认后重建：
+
+1. 取新版上游技能树，逐文件做 DSH 化改写（工具名换成 `read` / `grep` / `bash` / `subagent`，删掉 `pstack_agent`、`agent_preset` 等插件专属引用，保留 16 热 / 44 冷与中文触发描述）；
+2. 运行 `node verify.mjs`，确认 60 目录、相对引用与残留词全部通过；
+3. 更新 `upstream.json` 的 `skillsTreeSha`、`upstreamVersion`、`adaptedFrom`、`lastSynced` 后提交。
