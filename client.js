@@ -4,8 +4,10 @@ window.__ModuleLoader__.load({
     const React = require("react");
     const h = React.createElement;
     const { useState } = React;
-    function UpstreamCheckButton() {
+    function UpstreamCheckButton({ subject }) {
       const [state, setState] = useState({ busy: false, text: "检测 pstack 上游更新", warn: false });
+      const pkg = subject && (subject.kind === "bundle" || subject.kind === "row") ? subject.pkg : null;
+      if (!pkg || pkg.name !== "dsh-pstack") return null;
       async function run() {
         if (state.busy) return;
         setState({ busy: true, text: "检测中…", warn: false });
@@ -37,8 +39,8 @@ window.__ModuleLoader__.load({
     return {
       inject: ["slots"],
       apply(ctx) {
-        ctx.slots.inject("settings.action", () => ctx.slots.register({
-          name: "settings.action", id: "dsh-pstack-upstream-check", order: 50,
+        ctx.slots.inject("plugins.bundle.settings", () => ctx.slots.register({
+          name: "plugins.bundle.settings", id: "dsh-pstack-upstream-check", order: 50,
         }, UpstreamCheckButton));
       },
     };
