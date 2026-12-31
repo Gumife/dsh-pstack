@@ -16,13 +16,14 @@ pstack 的 DeepSeek Harness（DSH）独立插件版：60 个技能、22 个 play
 
 ## 安装
 
-在 DSH profile 目录下建软链并登记 bundle：
+使用 DSH 自带的插件安装入口（**设置 → 插件 → + 添加插件**，支持 npm 包、Git 仓库和本地目录）：
 
-```sh
-ln -s <本仓库目录> ~/.dsh/profiles/desktop/node_modules/dsh-pstack
-```
+- **Git 仓库**：填本仓库地址 `https://github.com/Gumife/dsh-pstack`（若管理器要求 spec 格式，填 `github:Gumife/dsh-pstack`）。
+- **本地目录**：先 `git clone` 本仓库，再选「本地目录」指向仓库根目录。
 
-然后在 `~/.dsh/profiles/desktop/package.json` 的 `dsh.profile.bundles` 数组加入 `"dsh-pstack"`，重启该 profile 的 Harness（Windows 下可用 `New-Item -ItemType Junction`）。
+安装后在插件列表中找到 `dsh-pstack` 并确认已启用；按提示刷新或重启 Harness。
+
+> 不要手写 profile 的 `package.json` 或手动建 `node_modules` 软链：插件管理器会自动完成依赖登记、`dsh.profile.bundles` 和链接。只加 `bundles` 而漏掉 `dependencies` 里的 `link:` 条目，会导致 `installed: false`、插件列表里看不到本插件。
 
 启动：`/poteto-mode <任务>`，或 `/setup-pstack` 先配置模型路由。详细调用映射见 `docs/harness/dsh.md`。
 
@@ -30,4 +31,4 @@ ln -s <本仓库目录> ~/.dsh/profiles/desktop/node_modules/dsh-pstack
 
 `node verify.mjs` 检查 60 个技能目录、16 热 / 44 冷、frontmatter、相对引用与旧专名残留。
 
-卸载：删除软链并从 `dsh.profile.bundles` 移除 `"dsh-pstack"`；不会在 `~/.dsh/skills` 留下文件。
+卸载：在 DSH 插件列表里移除/停用 `dsh-pstack`；由于使用隔离 skill provider，不会在 `~/.dsh/skills` 留下文件。
