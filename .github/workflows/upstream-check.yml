@@ -19,10 +19,16 @@ jobs:
           node-version: "22"
       - name: Check upstream changes
         id: check
-        run: node check-upstream.mjs
+        run: |
+          set +e
+          node check-upstream.mjs
+          code=$?
+          set -e
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 2 ]; then exit 1; fi
         continue-on-error: true
       - name: Report changed upstream
-        if: steps.check.outcome == 'failure'
+        if: steps.check.outputs.exit == '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
