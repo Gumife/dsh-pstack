@@ -1,0 +1,8 @@
+source/
+build.mjs
+postfix.mjs
+postfix.json
+inspect-source.mjs
+inspect-lines.mjs
+asar-probe.mjs
+verify-report.json

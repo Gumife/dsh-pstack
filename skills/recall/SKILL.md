@@ -1,0 +1,34 @@
+---
+name: recall
+description: 用户说回忆一下、我上次干到哪了、恢复上下文时 → 从聊天记录与共享记录重建当前状态。
+---
+
+# Recall
+
+**Before you start or resume work, you rebuild the user's recent working context and hand back a tight capsule of where things stand now and what to do next.**
+
+Keep it tight and on-topic. Read only what the in-scope threads need, then stop.
+
+Your context lives in two records. Your own chat history holds what you did and decided. The shared record holds everything that happened around the same code under other names: the symptoms users keep reporting, the fixes that shipped and got reverted, the errors still firing in prod. That second record lives in source control, the issue tracker, chat and issue channels, long-form docs, and error tracking. A feature with a long bug tail keeps most of its story there, so don't reconstruct it from your transcripts alone.
+
+Transcripts live in the DSH session store. Each session is a zstd-compressed JSONL file at `$DSH_HOME/sessions/<workspace-slug>/<session-id>/session.v4.jsonl.zstd`; `$DSH_HOME` defaults to `~/.dsh`. `<workspace-slug>` is the absolute workspace path with the leading "/" dropped, every remaining "/" and "." replaced by "-", wrapped in "--": `/Users/you/proj` becomes `--Users-you-proj--`. Read the current workspace's folder only. Order sessions by modification time, newest first, never by session id, and decompress each with `zstd -dc`. If the profile mounts a session-query tool, prefer that tool.
+
+1. Classify, then route. One specific prior chat to resume is the `session-pickup` playbook, not this. Turning habits into a durable skill is `automate-me`. A human-readable summary of your work is a different task. Recall loads working context across recent chats before you act. If the user already gave you a full state capsule (paths, branch, the change), use it and skip the mining.
+2. Lock the scope before searching. Pin the window ("recent" is a real range, default the last 7 days), the topic if named, and the workspace (default the active one. Never read another project's transcripts without being asked). State the scope back. Never quietly turn "all" into "recent N".
+3. Fan out across your chat history. Spawn parallel `subagent` workers (omit `provider`, `model`, and `reasoning_effort` to inherit the session route; pass a cheaper route only when the session has one), each taking a slice of the corpus. If `subagent` is not mounted, use the `subagent` tool with the same briefs and say that every slice inherits the session route. Tell every worker to order candidates by real modification time (`ls -t`) and never by session-id name, grep the topic first and then read only the matching sessions and only their relevant regions, and skip the current session plus obvious noise (subagent, eval, and test chats). Each returns the same schema, one block per session: topic, the user's goal, decisions, open threads, struggles and corrections, and artifacts (PRs, tickets, branches), each citing the session id. For one or two sessions, skip the fan-out and search directly. The raw transcripts stay in the workers. The main thread gets only their findings. Pick each child's reasoning level for the job, per the Subagents section of the `poteto-mode` skill (read `../poteto-mode/SKILL.md` from this skill's base directory).
+4. Sweep the shared record whenever the topic names a feature, file, subsystem, area, or bug. This is the default, not a judgment call, and "my work on X" does not exempt it. Spawn one investigator `subagent` per source and ask each "what's the current state, what's been tried and didn't hold, and what are users still reporting". Run them in parallel with the chat-history mining. Null results are findings. Skip an unavailable MCP and say so. Fold what comes back into the brief. Skip this step only for pure activity recall with no named target ("what did I do this week"), where your own history and live state are the entire answer.
+5. Verify against live state. Take the PRs, branches, and tickets that the mining and the sweep surfaced and check them with `git` and `gh` through `bash`. When the answer hinges on what an agent actually did (the tools it ran, files it read, errors it hit), decompress the full session file with `zstd -dc` and read it, not just a trimmed local copy.
+6. Write the brief to the contract below. Group by thread. Stay on the named topic.
+
+## Output contract
+
+Lead with the capsule, then the thread status, then the problems, then the next move. Deeper detail goes below or gets cut.
+
+- **Capsule.** At most 5 bullets. What this work is and where it stands overall.
+- **Threads.** One line each, prefixed with exactly one status tag: `[merged #N]`, `[open PR #N]`, `[in flight <branch>]`, `[verified, uncommitted]`, `[reverted #N]`, or `[planned, not started]`. A thread with no tag is not done yet, so tag it.
+- **Problems.** At most 5, the recurring ones. Include the symptoms users keep reporting and any fix that shipped and was reverted, so the next attempt starts where the last one failed.
+- **Next move.** The single most useful next action, concrete.
+
+An adjacent feature or ticket stays out unless it blocks this one. When the capsule and thread lines outgrow a screen, cut detail before you cut threads. Write the brief through the `unslop` skill (load it with the `skill` tool), cite chat findings by session id and shared-record findings by their source (PR #, ticket ID, chat permalink, error-tracker issue), and sanitize private context before any public output.
+
+**Reply:** the brief, to the contract above.

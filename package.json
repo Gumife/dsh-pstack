@@ -1,0 +1,16 @@
+{
+  "name": "dsh-pstack",
+  "version": "0.4.0-local.1",
+  "description": "pstack skills for DeepSeek Harness as one isolated bundle: 16 model-invocable and 44 user-invocable skills.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Lauren Tan (upstream pstack); DSH adaptation by Minus77/dsh-pstack; local bundle shaping",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill-filesystem": ">=0.1.0-rc.6"
+  }
+}
