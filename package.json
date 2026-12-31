@@ -4,10 +4,23 @@
   "description": "pstack skills for DeepSeek Harness as one isolated bundle: 16 model-invocable and 44 user-invocable skills.",
   "type": "module",
   "license": "MIT",
+  "exports": {
+    ".": "./extensions/dsh/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
   "author": "Lauren Tan (upstream pstack); DSH adaptation by Minus77/dsh-pstack; local bundle shaping",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
     }
   },
   "peerDependencies": {
