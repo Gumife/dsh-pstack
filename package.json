@@ -6,6 +6,7 @@
   "license": "MIT",
   "exports": {
     ".": "./extensions/dsh/index.js",
+    "./extensions/dsh/index.js": "./extensions/dsh/index.js",
     "./client": "./client.js",
     "./package.json": "./package.json"
   },
