@@ -1,6 +1,6 @@
 ---
 name: poteto-help
-description: 用户问 pstack 怎么用、该用哪个技能或 playbook 时 → 按任务给出具体选择。
+description: 用户问 pstack 怎么用、该用哪个技能或 playbook，或你不确定该用哪个 pstack 技能时 → 查路由索引再选技能。
 ---
 
 # Poteto help
@@ -9,7 +9,11 @@ Answer the user's question about pstack, hand them a prompt they can send, and l
 
 A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`poteto-mode`](../poteto-mode/SKILL.md) from this skill's base directory, do the work under it, and mention once that starting each task with `/poteto-mode` keeps it on, or that a standing rule can live in the project `AGENTS.md`.
 
-This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it (load a model-invocable skill with the `skill` tool; read a user-only skill at `<this skill's base directory>/../<name>/SKILL.md`), and trust it when it disagrees with this map. The links here point into the installed bundle, which the user may not be able to open, so give the user the file's public copy: `https://github.com/Minus77/dsh-pstack/blob/main/` followed by its path.
+This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it (load a model-invocable skill with the `skill` tool; read a user-only skill at `<this skill's base directory>/../<name>/SKILL.md`), and trust it when it disagrees with this map. The links here point into the installed bundle, which the user may not be able to open, so give the user the file's public copy: `https://github.com/Gumife/dsh-pstack/blob/main/` followed by its path.
+
+## Route a task to a skill
+
+If you came here because you need to choose a pstack skill for a task (not because the user asked a how-to question), read [`INDEX.md`](INDEX.md) next to this file first. It lists every bundled skill with its trigger and path. Pick the best match, then load only that skill: use the `skill` tool for a hot skill, or `read <this skill's base directory>/../<name>/SKILL.md` for a user-only skill. Do not load skills in bulk. If the user asked how to use pstack, answer the question below instead.
 
 ## Find out what they need
 
@@ -34,7 +38,7 @@ When the model settings file is missing and it matters, ask whether the user wan
 
 ## Get set up
 
-1. Install the `@minus77/pstack-dsh` bundle: point DSH's plugin manager at the pstack-dsh checkout, or give it `github:Minus77/dsh-pstack#v0.1.0`.
+1. Install this `dsh-pstack` bundle: use DSH Settings → Plugins → + Add Plugin with the Git repo `https://github.com/Gumife/dsh-pstack` (or `github:Gumife/dsh-pstack`), or point it at a local checkout.
 2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps each role to a model route, and writes `~/.agents/pstack-models.md`. The file applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.
 
@@ -93,7 +97,7 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Find their way around pstack | `/poteto-help` |
 
-If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
+If a skill directory next to this one is missing from the table, check [`INDEX.md`](INDEX.md) or read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
 
 Close calls:
 

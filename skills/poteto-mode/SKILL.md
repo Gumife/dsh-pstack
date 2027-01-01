@@ -5,7 +5,7 @@ description: 用户要严谨地查/修/验证、说先复现再修或按流程�
 
 # Poteto mode
 
-Bundled skills live at `../<name>/SKILL.md` from this file's base directory. 16 hot skills (including this mode) are model-invocable through the `skill` tool. The other 44 are user-invocable only; when a playbook step needs one, read `<this skill's base directory>/../<name>/SKILL.md` as part of that step and resolve its relative references against its own base directory. Put this file's absolute path in every `subagent` prompt. Read only the `principle-*` leaves named by the active playbook, never all 24 at once.
+Bundled skills live at `../<name>/SKILL.md` from this file's base directory. 16 hot skills (including this mode) are model-invocable through the `skill` tool. The other 44 are user-invocable only; when a playbook step needs one, read `<this skill's base directory>/../<name>/SKILL.md` as part of that step and resolve its relative references against its own base directory. Put this file's absolute path in every `subagent` prompt. Read only the `principle-*` leaves named by the active playbook, never all 24 at once. When you are unsure which skill or playbook fits the task, load `poteto-help` and read its `INDEX.md` next to it; then load only the chosen skill.
 
 ## Non-negotiables
 

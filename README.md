@@ -13,6 +13,14 @@ pstack 的 DeepSeek Harness（DSH）独立插件版：60 个技能、22 个 play
 - **16 个模型可调用技能**（无 `disable-model-invocation`）：`poteto-mode`、`setup-pstack`、`poteto-help`、`how`、`why`、`teach`、`in-your-own-words`、`recall`、`ketchup`、`unslop`、`technical-writing`、`bro`、`no-prose`、`show-me-your-work`、`benchmark-checklist`、`sharpen`。描述按「用户会怎么说 → 做什么」写，不堆 MUST。
 - **44 个用户专用技能**（保留 `disable-model-invocation: true`）：不占常驻上下文；`poteto-mode` 按 playbook 步骤用 `read ../<name>/SKILL.md` 按需加载，24 条原则只读取当前点名的。
 - 子代理走 DSH 自带 `subagent`，不依赖 `pstack_agent` / agent preset / 执行视图 tab。`reframe` 改名为 `pstack-reframe`，避免与本机同名技能冲突。
+- **按需路由（热加载）**：16 个热技能描述常驻目录；模型不确定用哪个技能时先加载 `poteto-help`（热技能），读同目录的 [INDEX.md](skills/poteto-help/INDEX.md) 索引（60 个技能各一行触发描述与路径），再只加载命中的技能：热技能用 `skill` 工具，冷技能用 `read ../<name>/SKILL.md`。索引由 `node build-index.mjs` 生成，`verify.mjs` 校验它与技能目录同步；技能增删后重新生成。
+
+## 技能调用统计
+
+- 每次 DSH 加载技能（模型用 `skill` 工具或用户输入 `/名字`）时，Host 侧包一层 `FileSystemSkillProvider.get()`，把 `{t, name, cwd}` 追加写入 `~/.dsh/pstack-skill-stats.jsonl`（可用环境变量 `DSH_PSTACK_STATS_FILE` 覆盖路径）。
+- 插件详情页「设置」标签显示「技能调用统计」：累计次数、各技能次数与最近调用时间，支持刷新。
+- 命令行查看：`node stats.mjs`。
+- 统计范围不含 `poteto-mode` 内部用 `read` 直接读取的冷技能文件（那是普通文件读取，不是 DSH skill 加载），也不区分模型调用与用户 `/名字`。
 
 ## 安装
 
@@ -29,7 +37,7 @@ pstack 的 DeepSeek Harness（DSH）独立插件版：60 个技能、22 个 play
 
 ## 验证与卸载
 
-`node verify.mjs` 检查 60 个技能目录、16 热 / 44 冷、frontmatter、相对引用与旧专名残留。
+`node verify.mjs` 检查 60 个技能目录、16 热 / 44 冷、frontmatter、相对引用、旧专名残留，以及 `skills/poteto-help/INDEX.md` 是否与技能目录同步（不一致时运行 `node build-index.mjs` 重建）。
 
 卸载：在 DSH 插件列表里移除/停用 `dsh-pstack`；由于使用隔离 skill provider，不会在 `~/.dsh/skills` 留下文件。
 
@@ -48,5 +56,5 @@ node check-upstream.mjs
 上游变化后不要直接覆盖 `skills/`：新版本可能引入 Cursor 工具名或 agent preset 引用。按以下步骤人工确认后重建：
 
 1. 取新版上游技能树，逐文件做 DSH 化改写（工具名换成 `read` / `grep` / `bash` / `subagent`，删掉 `pstack_agent`、`agent_preset` 等插件专属引用，保留 16 热 / 44 冷与中文触发描述）；
-2. 运行 `node verify.mjs`，确认 60 目录、相对引用与残留词全部通过；
+2. 运行 `node build-index.mjs` 重建路由索引，再运行 `node verify.mjs`，确认 60 目录、相对引用、残留词与索引同步全部通过；
 3. 更新 `upstream.json` 的 `skillsTreeSha`、`upstreamVersion`、`adaptedFrom`、`lastSynced` 后提交。
