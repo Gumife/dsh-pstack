@@ -52,7 +52,7 @@ pstack 的 DeepSeek Harness（DSH）独立插件版：60 个技能、22 个 play
 node check-upstream.mjs
 ```
 
-只读检查：联网比对上游 `cursor/plugins/pstack` 与 `Minus77/dsh-pstack` 的当前状态。退出码 `0` = 与基线一致，`1` = 上游有变化，`2` = 网络或 API 错误。脚本**不会修改任何文件**。
+只读检查：联网比对上游 `cursor/plugins/pstack` 与 `Minus77/dsh-pstack` 的当前状态。退出码 `0` = 与基线一致，`1` = 上游有变化，`2` = 网络或 API 错误。脚本**不会修改任何文件**。如果本机加速器/代理拦截了 GitHub 导致 Node `fetch` 报 TLS 证书错误（如 `UNABLE_TO_VERIFY_LEAF_SIGNATURE`），会自动尝试用已登录的 `gh` CLI（`gh api`）重试；未安装或未登录 `gh` 时会在错误信息里说明。
 
 也可以在 DSH 插件列表打开 dsh-pstack 详情页，「设置」标签下有「检测 pstack 上游更新」按钮：它调用插件内置的 `/api/dsh-pstack-upstream-check` 桥接，结果在按钮上显示，60 秒内复用缓存。仓库另配了 GitHub Actions 每周一自动检查，发现变化时开一个带 `upstream-change` 标签的 issue。
 
