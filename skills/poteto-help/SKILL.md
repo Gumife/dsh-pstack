@@ -1,6 +1,6 @@
 ---
 name: poteto-help
-description: 用户问 pstack 怎么用、该用哪个技能或 playbook，或你不确定该用哪个 pstack 技能时 → 查路由索引再选技能。
+description: 用户问 pstack 怎么用、该用哪个技能或 playbook，或你不确定该用哪个 pstack 技能时 → 先用 pstack_skill_search 检索候选，再加载选中技能。
 ---
 
 # Poteto help
@@ -13,7 +13,14 @@ This file maps questions to the skills and guide pages that hold the answers. Th
 
 ## Route a task to a skill
 
-If you came here because you need to choose a pstack skill for a task (not because the user asked a how-to question), read [`INDEX.md`](INDEX.md) next to this file first. It lists every bundled skill with its trigger and path. Pick the best match, then load only that skill: use the `skill` tool for a hot skill, or `read <this skill's base directory>/../<name>/SKILL.md` for a user-only skill. Do not load skills in bulk. If the user asked how to use pstack, answer the question below instead.
+If you are here to choose a pstack skill for a task (not because the user asked a how-to question), follow this order:
+
+1. Call the `pstack_skill_search` tool with the user's request or a short keyword summary. It returns only matched candidates: name, hot/cold, description, matched triggers, and the SKILL.md path.
+2. If the tool is unavailable, errors, or returns no match, read [`TRIGGERS.md`](TRIGGERS.md) next to this file and match the task against its trigger words yourself.
+3. Only if that is still unclear, read [`INDEX.md`](INDEX.md) for the full descriptions.
+4. Load only the chosen 1-2 skills: use the `skill` tool for a hot skill, or `read` the `path` from the result for a user-only skill. Do not load skills in bulk.
+
+If the user asked how to use pstack, answer the question below instead.
 
 ## Find out what they need
 
