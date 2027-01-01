@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "pstack skills",
+    "description": "Full pstack methodology for DeepSeek Harness: 60 skills (16 model-invocable, 44 loaded on demand), 22 playbooks, 24 principles, plus trigger-word search, usage stats and upstream update checks.",
+    "detail": "docs/DETAIL.md"
+  }
+}

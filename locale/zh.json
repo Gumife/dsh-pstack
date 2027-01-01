@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "pstack 技能包",
+    "description": "pstack 方法论完整移植：60 个技能（16 个模型可调用 + 44 个按需加载）、22 个 playbook、24 条原则，以及中文触发词检索、调用统计和上游更新检测。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

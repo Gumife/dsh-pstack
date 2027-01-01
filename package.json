@@ -8,7 +8,8 @@
     ".": "./extensions/dsh/index.js",
     "./extensions/dsh/index.js": "./extensions/dsh/index.js",
     "./client": "./client.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "author": "Lauren Tan (upstream pstack); DSH adaptation by Minus77/dsh-pstack; local bundle shaping",
   "dsh": {
@@ -27,5 +28,23 @@
   "peerDependencies": {
     "@deepseek-ai/dsh-skill-filesystem": ">=0.1.0-rc.6",
     "@deepseek-ai/dsh-tools": "^0.1.7-rc.1 || ^0.2.0-rc.1 || ^0.3.0-0 || ^0.4.0-alpha.1"
-  }
+  },
+  "files": [
+    "client.js",
+    "cordis.patch.yml",
+    "extensions",
+    "lib",
+    "locale/*.json",
+    "docs",
+    "skills",
+    "upstream.json",
+    "check-upstream.mjs",
+    "build-index.mjs",
+    "stats.mjs",
+    "skill-triggers.json",
+    "verify.mjs",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ]
 }
