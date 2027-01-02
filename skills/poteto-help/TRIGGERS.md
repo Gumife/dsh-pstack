@@ -11,7 +11,7 @@
 - **ketchup**：追平进度、离开后、改了啥、待拍板、现在等我、ketchup、进度汇总
 - **no-prose**：别写提示词、规则变成代码、散文、约束、no-prose、提示词约束、改成代码
 - **poteto-help**：pstack怎么用、用哪个技能、哪个技能、哪个playbook、pstack、技能选择、poteto-help、怎么用pstack
-- **poteto-mode**：严谨、先复现再修、按流程、完整流程、工程流程、poteto-mode、修复验证、查修验证、修bug、修 bug、修复、加功能、实现功能、重构、排查、报错、写测试、性能优化、优化、评审、review、改代码、实现、帮我做、做个
+- **poteto-mode**：严谨、先复现再修、按流程、完整流程、工程流程、poteto-mode、修复验证、查修验证、修bug、修 bug、修复、加功能、实现功能、重构、排查、报错、写测试、性能优化、优化、评审、review、改代码、实现、帮我做、做个、修个 bug、修个bug、先复现、复现、做功能、写个功能、调 bug、调试、排错
 - **recall**：回忆、上次干到哪、恢复上下文、recall、聊天记录
 - **setup-pstack**：配置pstack、模型路由、推理预算、setup-pstack、配置模型、pstack配置
 - **sharpen**：改深点、别扩大范围、需求改深、sharpen、重写提示词、深化任务
